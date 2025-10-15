@@ -1,0 +1,234 @@
+/* In your HTML <head>, replace the old <style> block with this one */
+
+/* 1. Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* 2. Enhanced Variables & Basic Reset */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --secondary-color: #f8f9fa;
+    --dark-color: #212529;
+    --light-color: #ffffff;
+    --accent-color: #28a745;
+    --grey-text: #6c757d;
+    --border-color: #ff4747;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--dark-color);
+    background-color: var(--light-color);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+}
+
+h1 { font-size: 3.5rem; text-align: center; }
+h2 { font-size: 2.5rem; text-align: center; }
+h3 { font-size: 1.75rem; }
+
+p { margin-bottom: 10px; color: var(--grey-text); font-weight: 300; }
+
+section { padding: 80px 0; overflow-x: hidden; } /* Hide horizontal overflow for slide-in animations */
+section:nth-of-type(even) { background-color: var(--secondary-color); }
+
+/* 3. Enhanced Button Styles */
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(45deg, var(--primary-color), #0056b3);
+    color: var(--light-color);
+    text-decoration: none;
+    border-radius: 50px; /* Pill-shaped buttons */
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    background: linear-gradient(45deg, var(--primary-hover), #00418a);
+    box-shadow: 0 6px 20px var(--shadow-hover);
+    transform: translateY(-3px);
+}
+.btn-secondary {
+    background: var(--dark-color);
+}
+.btn-secondary:hover {
+    background: #000;
+}
+.hero .btn {
+    animation: pulse 2s infinite ease-in-out; /* Pulsing animation for main CTA */
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 4. Dynamic Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 0; /* More padding */
+    position: fixed; /* Changed to fixed for the effect */
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background-color 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    padding: 1rem 0;
+}
+.navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.navbar .logo { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); text-decoration: none; }
+.navbar ul { display: flex; list-style: none; }
+.navbar ul li a {
+    padding: 0 15px;
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.navbar ul li a::after { /* Underline effect */
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 15px;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+.navbar ul li a:hover { color: var(--primary-color); }
+.navbar ul li a:hover::after { width: calc(100% - 30px); }
+
+/* 5. Hero Section Polish */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1549490349-866415252630?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+    color: var(--light-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.hero-content { max-width: 800px; }
+.hero h1 { font-size: 4.5rem; color: var(--light-color); line-height: 1.1; font-weight: 700; }
+.hero p { font-size: 1.5rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 30px; font-weight: 300; }
+
+/* 6. Card & Grid Item Hover Effects */
+.grid-item, .testimonial-card, .product-card {
+    background: var(--light-color);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.grid-item:hover, .testimonial-card:hover, .product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px var(--shadow-hover);
+}
+.grid-item .icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+
+/* 7. Enhanced Form Styling */
+.feedback-form {
+    max-width: 700px;
+    margin: 60px auto 0;
+    padding: 40px;
+    background: var(--light-color);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px var(--shadow-color);
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* 8. Scroll Animation Base Styles */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 9. Login/Dashboard Overlay (No major changes needed, inherits new styles) */
+.auth-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.7); display: flex;
+    justify-content: center; align-items: center; z-index: 2000;
+}
+.auth-card {
+    background: var(--light-color); padding: 40px; border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2); width: 100%; max-width: 450px;
+}
+.hidden { display: none !important; }
+
+/* 10. Footer Polish */
+.footer {
+    background: var(--dark-color);
+    color: var(--light-color);
+    text-align: center;
+    padding: 40px 0;
+}
+.footer p { color: rgba(255, 255, 255, 0.7); }
+.footer .social-links a {
+    color: var(--light-color); margin: 0 10px; font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+.footer .social-links a:hover { color: var(--primary-color); }
+
+/* Responsive Adjustments (Simplified) */
+@media (max-width: 768px) {
+    .navbar ul { display: none; }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    .hero { height: 80vh; }
+    .hero h1 { font-size: 2.8rem; }
+    .hero p { font-size: 1.1rem; }
+}

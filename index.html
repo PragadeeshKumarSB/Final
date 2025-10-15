@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="VisionX.png">
+    <title>VisionX</title>
+    <style>
+        /* --- Basic Reset & Typography --- */
+        :root {
+            --primary-color: #007bff; /* A vibrant blue for action/emphasis */
+            --secondary-color: #e9ecef; /* Light grey for section backgrounds */
+            --dark-color: #343a40; /* Main text color */
+            --light-color: #ffffff; /* White for backgrounds/text on dark */
+            --accent-color: #28a745; /* Green for success/positive feedback */
+            --grey-text: #6c757d; /* Muted text */
+            --border-color: #dee2e6; /* Light border */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        h1 { font-size: 3.5rem; text-align: center; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 1.75rem; }
+
+        p { margin-bottom: 10px; color: var(--grey-text); }
+
+        section { padding: 80px 0; }
+        section:nth-of-type(even) { background-color: var(--secondary-color); }
+
+        /* --- Global Button Style --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: var(--light-color);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .btn:hover { background: #0056b3; transform: translateY(-2px); }
+        .btn-secondary {
+            background: var(--dark-color);
+        }
+        .btn-secondary:hover {
+            background: #212529;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            position: sticky; /* Changed to sticky */
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .navbar .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .navbar ul {
+            display: flex;
+            list-style: none;
+        }
+        .navbar ul li a {
+            padding: 0 15px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .navbar ul li a:hover { color: var(--primary-color); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://i.ytimg.com/vi/nGpym6ozVdI/maxresdefault.jpg') no-repeat center center/cover;
+            color: var(--light-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--light-color);
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+        .hero .btn { margin: 0 10px; }
+
+        /* --- How It Works / Features Section --- */
+        .intro-text, .section-description {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .how-it-works-grid, .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .grid-item {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .grid-item:hover { transform: translateY(-8px); }
+        .grid-item .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .grid-item h3 { font-size: 1.5rem; margin-bottom: 15px; }
+
+        /* --- Testimonials / Feedback --- */
+        #feedback { background-color: var(--secondary-color); }
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .testimonial-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        .testimonial-card .author {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .feedback-form {
+            max-width: 700px;
+            margin: 60px auto 0;
+            padding: 40px;
+            background: var(--light-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .feedback-form h3 { text-align: center; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .form-group textarea { resize: vertical; height: 120px; }
+
+        /* --- Order Section --- */
+        #order { text-align: center; }
+        #order .container p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        .order-options {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .product-card {
+            background: var(--light-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-card h3 { color: var(--primary-color); margin-bottom: 15px; }
+        .product-card .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+        .product-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .product-card ul li {
+            margin-bottom: 10px;
+            color: var(--grey-text);
+        }
+        .product-card ul li::before {
+            content: "✓ ";
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background: var(--dark-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+        .footer p { color: rgba(255, 255, 255, 0.7); margin-bottom: 8px; }
+        .footer .social-links a {
+            color: var(--light-color);
+            margin: 0 10px;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+        .footer .social-links a:hover { color: var(--primary-color); }
+
+
+        /* --- Login/Dashboard Overlay (Modified for single page) --- */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .auth-card {
+            background: var(--light-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .auth-card h2 { margin-bottom: 25px; font-size: 2rem; }
+        .auth-card .form-group { text-align: left; }
+        .auth-card .btn { margin-top: 20px; }
+        .error-message {
+            color: var(--error-color);
+            margin-bottom: 15px;
+            height: 1em; /* Reserve space */
+            text-align: center;
+        }
+        .hidden { display: none !important; }
+
+        /* Dashboard specific within the overlay */
+        .dashboard-content {
+            padding: 20px;
+        }
+        .dashboard-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        .dashboard-content p {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+        }
+        .dashboard-content .btn-logout {
+            background: var(--error-color);
+            width: auto;
+            margin: 0 auto;
+        }
+        .dashboard-content .btn-logout:hover {
+            background: #c82333;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            .hero-content { padding: 0 20px; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1.2rem; }
+            .how-it-works-grid, .features-grid, .feedback-grid, .order-options {
+                grid-template-columns: 1fr;
+            }
+            .product-card { max-width: 400px; width: 100%; }
+            .order-options { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar ul { display: none;}
+            .navbar .logo { font-size: 1.5rem; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 60px 0; }
+            .hero { height: 70vh; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+            .hero .btn { padding: 10px 20px; }
+            .auth-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo"><img width="90px" src="VisionX1.png" alt=""></a>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                    <li><a href="#order">Order</a></li>
+                    <li><a href="#" id="login-nav-btn">Login / Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>VisionX: Your Path to Independent Living</h1>
+                <p>Revolutionary smart glasses that empower visually impaired individuals with real-time audio guidance for navigating the world safely and confidently.</p>
+                <a href="#order" class="btn">Order Now</a>
+                <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+            </div>
+        </section>
+
+        <section id="how-it-works">
+            <div class="container">
+                <h2>See Your World with Sound</h2>
+                <p class="intro-text">VisionX uses advanced computer vision and artificial intelligence to process visual information from a discreet camera, converting it into clear, actionable audio instructions delivered through integrated headphones.</p>
+                <div class="how-it-works-grid">
+                    <div class="grid-item">
+                        <div class="icon">👁️</div>
+                        <h3>Smart Camera Vision</h3>
+                        <p>A miniature, high-resolution camera continuously scans your environment, identifying objects, obstacles, and pathways.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🧠</div>
+                        <h3>AI-Powered Perception</h3>
+                        <p>Our intelligent algorithms analyze the visual data in real-time, understanding your surroundings and potential hazards.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">👂</div>
+                        <h3>Intuitive Audio Guidance</h3>
+                        <p>Clear, natural-sounding instructions guide you around obstacles, indicate directions, and describe important landmarks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>Designed for their Freedom</h2>
+                <p class="section-description">Every feature in VisionX is meticulously crafted to enhance your safety, comfort, and independence.</p>
+                <div class="features-grid">
+                    <div class="grid-item">
+                        <div class="icon">🚶</div>
+                        <h3>Obstacle Avoidance</h3>
+                        <p>Receive immediate alerts and directional cues for objects in your path, from curbs and steps to oncoming people.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🗺️</div>
+                        <h3>Navigation & Orientation</h3>
+                        <p>Get turn-by-turn guidance and information about your surroundings, helping you confidently reach your destination.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🔇</div>
+                        <h3>Customizable Audio Modes</h3>
+                        <p>Adjust instruction volume, detail level, and choose from various voice profiles to suit your preferences and environment.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🔋</div>
+                        <h3>Better Battery Life</h3>
+                        <p>Extended battery performance ensures VisionX stays with you throughout your daily adventures.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">🌧️</div>
+                        <h3>Weather Resistant Design</h3>
+                        <p>Durable and built to withstand various weather conditions, so you can explore confidently, rain or shine.</p>
+                    </div>
+                    <div class="grid-item">
+                        <div class="icon">📞</div>
+                        <h3>Emergency Assist Button</h3>
+                        <p>A discreet, easy-to-access button to quickly connect with pre-set contacts or emergency services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback">
+            <div class="container">
+                <h2>Hear From Our Community</h2>
+                <p class="section-description">The most impactful feedback comes from those whose lives we aim to change.</p>
+                <div class="feedback-grid">
+                    <div class="testimonial-card">
+                        <p>"VisionX has given me back a piece of my independence I thought I'd lost forever. The instructions are so clear!"</p>
+                        <p class="author">- Suseendran</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Navigating crowded places used to be terrifying. Now, with VisionX, I feel much more confident and secure."</p>
+                        <p class="author">- Vishal</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The subtle guidance allows me to focus on my surroundings, not just the ground in front of me. Truly life-changing."</p>
+                        <p class="author">- Roshni</p>
+                    </div>
+                </div>
+
+                <div class="feedback-form">
+                    <h3>Share Your Thoughts</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="feedback-name">Your Name</label>
+                            <input type="text" id="feedback-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedback-email">Your Email</label>
+                            <input type="email" id="feedback-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="feedback-message">Your Message / Suggestion</label>
+                            <textarea id="feedback-message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="order">
+            <div class="container">
+                <h2>Ready for Your VisionX?</h2>
+                <p>Join the growing number of individuals who are rediscovering their independence. Pre-order your VisionX smart glasses today!</p>
+                
+                <div class="order-options">
+                    <div class="product-card">
+                        <h3>VisionX Standard</h3>
+                        <p class="price">₹15000</p>
+                        <ul>
+                            <li>✓ Smart Camera & AI Guidance</li>
+                            <li>✓ Integrated Audio Headphones</li>
+                            <li>✓ Obstacle Avoidance</li>
+                            <li>✓ Basic Navigation Features</li>
+                            <li>✓ All-Day Battery</li>
+                            <li>✓ Weather Resistant</li>
+                        </ul>
+                        <a href="#" class="btn">Order Now</a>
+                    </div>
+                    <div class="product-card">
+                        <h3>VisionX Pro</h3>
+                        <p class="price">₹20000</p>
+                        <ul>
+                            <li>✓ **All Standard Features +**</li>
+                            <li>✓ Advanced Environmental Mapping</li>
+                            <li>✓ Enhanced Object Recognition</li>
+                            <li>✓ Real-time Point-of-Interest Data</li>
+                            <li>✓ Emergency Assist Button</li>
+                            <li>✓ Premium Audio Quality</li>
+                        </ul>
+                        <a href="#" class="btn">Pre-Order Pro</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="auth-overlay" class="auth-overlay hidden">
+        <div class="auth-card">
+            <div id="login-form-view">
+                <h2>Login to Your VisionX Account</h2>
+                <p id="auth-error-message" class="error-message"></p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+            </div>
+
+            <div id="dashboard-view" class="hidden">
+                <div class="dashboard-content">
+                    <h1>Welcome Back, <span id="dashboard-username"></span>!</h1>
+                    <p>Manage your VisionX device, view your order status, and access exclusive support resources here.</p>
+                    <p>Order Status: **Processing**</p>
+                    <p>Device Firmware: **v1.2.5 (Latest)**</p>
+                    <button id="logoutButton" class="btn btn-logout">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Empowering Independence. VisionX.</p>
+            <p>&copy; 2024 VisionX. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">LinkedIn</a>
+            </div>
+            <p><a href="#" style="color:rgba(255, 255, 255, 0.7); text-decoration: none;">Privacy Policy</a> | <a href="#" style="color:rgba(255, 255, 255, 0.7); text-decoration: none;">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DOM Element References ---
+        const mainContent = document.getElementById('main-content');
+        const authOverlay = document.getElementById('auth-overlay');
+        const loginFormView = document.getElementById('login-form-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const loginForm = document.getElementById('loginForm');
+        const logoutButton = document.getElementById('logoutButton');
+        const authErrorMessage = document.getElementById('auth-error-message');
+        const dashboardUsername = document.getElementById('dashboard-username');
+        const loginNavBtn = document.getElementById('login-nav-btn');
+
+        // --- Auth Functions ---
+        function showAuthOverlay() {
+            authOverlay.classList.remove('hidden');
+            // Ensure correct view is shown based on login status
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                showDashboard();
+            } else {
+                showLoginForm();
+            }
+        }
+
+        function hideAuthOverlay() {
+            authOverlay.classList.add('hidden');
+            authErrorMessage.textContent = ''; // Clear error message
+        }
+
+        function showLoginForm() {
+            loginFormView.classList.remove('hidden');
+            dashboardView.classList.add('hidden');
+        }
+
+        function showDashboard() {
+            loginFormView.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            dashboardUsername.textContent = localStorage.getItem('username') || 'User';
+        }
+
+        // --- Event Listeners ---
+        loginNavBtn.addEventListener('click', function(event) {
+            event.preventDefault();
+            showAuthOverlay();
+        });
+
+        // Close overlay if clicked outside the auth-card
+        authOverlay.addEventListener('click', function(event) {
+            if (event.target === authOverlay) {
+                hideAuthOverlay();
+            }
+        });
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            // --- Dummy Credentials for demonstration ---
+            const validUsername = 'Nila';
+            const validPassword = 'surya';
+
+            if (username === validUsername && password === validPassword) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                showDashboard();
+            } else {
+                authErrorMessage.textContent = 'Invalid username or password.';
+            }
+        });
+
+        logoutButton.addEventListener('click', function() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            loginForm.reset();
+            showLoginForm();
+            // Optionally, hide the overlay completely after logout
+            hideAuthOverlay();
+        });
+
+        // --- Initial Check on Page Load ---
+        // Checks if user is logged in when the page first loads
+        (function checkLoginStatusOnLoad() {
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                // If logged in, update the nav button or keep it as is
+                // No need to show overlay immediately, but set dashboard username
+                dashboardUsername.textContent = localStorage.getItem('username') || 'User';
+            }
+        })();
+
+        // For feedback form submission (client-side only for this example)
+        document.querySelector('.feedback-form form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Thank you for your feedback! (This is a demo submission.)');
+            this.reset();
+        });
+
+        // For order buttons (client-side only for this example)
+        document.querySelectorAll('#order .btn').forEach(button => {
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                alert('Thank you for your interest! (This is a demo order.)');
+            });
+        });
+    </script>
+</body>
+</html>
